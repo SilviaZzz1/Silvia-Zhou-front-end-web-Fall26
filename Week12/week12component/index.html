@@ -1,0 +1,94 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Selected Works — Silvia Zhou</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <header>
+        <nav>
+            <a href="./index.html" class="logo">Silvia Zhou ✳</a>
+            <span>Week 12 — Component Experiment</span>
+        </nav>
+    </header>
+
+    <main>
+        <section class="hero">
+            <p class="eyebrow">DESIGN × TECHNOLOGY × CURIOSITY</p>
+            <h1>Selected<br>Works<span>.</span></h1>
+            <p class="intro">
+                Exploring the intersection of people, 
+                technology, and human experience.
+            </p>
+        </section>
+
+        <section class="portfolio">
+            <div class="toolbar">
+                <div class="filters">
+                    <button data-filter="All" aria-pressed="true">All</button>
+                    <button data-filter="Research" aria-pressed="false">Research</button>
+                    <button data-filter="Design" aria-pressed="false">Design</button>
+                    <button data-filter="Technology" aria-pressed="false">Technology</button>
+                </div>
+
+                <p id="saved-count" aria-live="polite">
+                    ♡ 0 projects saved
+                </p>
+            </div>
+
+            <div class="project-grid" id="project-grid">
+
+                <project-card project-id="what-stayed"></project-card>
+
+                <project-card project-id="urban-accessibility"></project-card>
+
+                <project-card project-id="adaptive-sleep"></project-card>
+
+                <project-card project-id="portfolio"></project-card>
+
+            </div>
+        </section>
+    </main>
+
+    <template id="project-template">
+        <article class="project">
+            <div class="project-cover">
+                <span class="project-number"></span>
+                <span class="project-symbol" aria-hidden="true"></span>
+                <button class="save-button" 
+                        type="button"
+                        aria-pressed="false">
+                    ♡
+                </button>
+            </div>
+
+            <div class="project-content">
+                <p class="project-category"></p>
+                <h2 class="project-title"></h2>
+                <p class="project-description"></p>
+
+                <button class="explore-button"
+                        type="button"
+                        aria-expanded="false">
+                    Explore project ↗
+                </button>
+
+                <div class="project-details" hidden>
+                    <p class="project-information"></p>
+                </div>
+            </div>
+        </article>
+    </template>
+
+    <footer>
+        <p>Designed by Silvia Zhou</p>
+        <p>Week 12 · Components, Characters, and Systems</p>
+    </footer>
+
+    <script type="module" src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,267 @@
+
+* {
+    box-sizing: border-box;
+}
+
+:root {
+    --background: #F0F0EC;
+    --text: #181818;
+    --secondary: #737373;
+    --blue: #ACD0FF;
+    --cream: #FFEBC9;
+    --card: #FAFAF8;
+}
+
+body {
+    margin: 0;
+    background: var(--background);
+    color: var(--text);
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+button {
+    font: inherit;
+    cursor: pointer;
+}
+
+button:focus-visible,
+a:focus-visible {
+    outline: 3px solid #285CA0;
+    outline-offset: 5px;
+}
+
+header {
+    padding: 28px 7%;
+}
+
+nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+}
+
+nav span {
+    font-size: 12px;
+    color: var(--secondary);
+}
+
+.logo {
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--text);
+    text-decoration: none;
+}
+
+main {
+    max-width: 1440px;
+    margin: auto;
+    padding: 0 7%;
+}
+
+.hero {
+    padding: 80px 0;
+}
+
+.eyebrow {
+    font-size: 11px;
+    letter-spacing: 3px;
+}
+
+h1 {
+    font-size: clamp(65px, 12vw, 150px);
+    font-weight: 500;
+    letter-spacing: -0.075em;
+    line-height: 0.9;
+    margin: 30px 0;
+}
+
+h1 span {
+    color: #6D9DE0;
+}
+
+.intro {
+    max-width: 450px;
+    font-size: 18px;
+    line-height: 1.6;
+    color: var(--secondary);
+}
+
+.toolbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    flex-wrap: wrap;
+    margin-bottom: 30px;
+}
+
+.filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.filters button {
+    border: 1px solid #D0D0CC;
+    background: transparent;
+    border-radius: 30px;
+    padding: 10px 20px;
+    transition: background 0.2s ease;
+}
+
+.filters button:hover {
+    background: var(--blue);
+}
+
+.filters button[aria-pressed="true"] {
+    background: var(--text);
+    color: white;
+    border-color: var(--text);
+}
+
+#saved-count {
+    font-size: 13px;
+    color: var(--secondary);
+}
+
+.project-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px;
+    align-items: start;
+}
+
+project-card {
+    display: block;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+.project {
+    background: var(--card);
+    border: 1px solid #DFDFD9;
+    border-radius: 24px;
+    overflow: hidden;
+}
+
+.project-cover {
+    position: relative;
+    min-height: 300px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+}
+
+.project-number {
+    position: absolute;
+    top: 25px;
+    left: 25px;
+    font-size: 13px;
+}
+
+.project-symbol {
+    font-size: 120px;
+    font-weight: 300;
+    transition: transform 0.5s ease;
+}
+
+.project:hover .project-symbol {
+    transform: rotate(-8deg) scale(1.1);
+}
+
+.save-button {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    border: none;
+    background: rgba(255, 255, 255, 0.75);
+    font-size: 24px;
+}
+
+.save-button[aria-pressed="true"] {
+    color: #B34254;
+    background: white;
+}
+
+.project-content {
+    padding: 28px;
+}
+
+.project-category {
+    font-size: 10px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--secondary);
+}
+
+.project-title {
+    font-size: 30px;
+    font-weight: 500;
+    letter-spacing: -1px;
+    margin: 14px 0;
+}
+
+.project-description {
+    font-size: 15px;
+    color: var(--secondary);
+    line-height: 1.6;
+}
+
+.explore-button {
+    background: transparent;
+    border: none;
+    border-bottom: 1px solid var(--text);
+    padding: 6px 0;
+    margin-top: 15px;
+    font-size: 14px;
+}
+
+.project-details {
+    margin-top: 24px;
+    padding-top: 16px;
+    border-top: 1px solid #DCDCD8;
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+footer {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+    padding: 70px 7% 30px;
+    color: var(--secondary);
+    font-size: 12px;
+}
+
+@media (max-width: 768px) {
+    .project-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .hero {
+        padding: 50px 0;
+    }
+
+    .project-cover {
+        min-height: 240px;
+    }
+
+    nav span {
+        display: none;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        transition: none !important;
+        animation: none !important;
+    }
+}
